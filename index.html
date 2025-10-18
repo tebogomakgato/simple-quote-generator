@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🔥 Random Quote Vibes 🔥</title>
+
+    <style>
+      /* ====== BASIC PAGE STYLE ====== */
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        font-family: "Poppins", sans-serif;
+        color: white;
+        overflow: hidden;
+      }
+
+      /* ====== CONTAINER ====== */
+      .container {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 40px 60px;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        text-align: center;
+        backdrop-filter: blur(10px);
+        animation: float 6s ease-in-out infinite;
+      }
+
+      /* ====== FLOAT ANIMATION ====== */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      /* ====== HEADING ====== */
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        letter-spacing: 2px;
+        background: linear-gradient(to right, #00c6ff, #0072ff);
+        -webkit-background-clip: text;
+        color: transparent;
+        text-transform: uppercase;
+        animation: glow 2s ease-in-out infinite alternate;
+      }
+
+      /* ====== HEADING GLOW ====== */
+      @keyframes glow {
+        from {
+          text-shadow: 0 0 10px #00c6ff;
+        }
+        to {
+          text-shadow: 0 0 30px #0072ff;
+        }
+      }
+
+      /* ====== QUOTE BOX ====== */
+      .quote {
+        font-size: 1.4rem;
+        font-style: italic;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        min-height: 90px;
+        transition: opacity 0.6s ease;
+      }
+
+      /* ====== AUTHOR ====== */
+      .author {
+        margin-bottom: 30px;
+        color: #a3f7ff;
+        font-weight: bold;
+      }
+
+      /* ====== BUTTON ====== */
+      button {
+        background: linear-gradient(45deg, #ff0099, #493240);
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        font-size: 1rem;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        box-shadow: 0 0 20px rgba(255, 0, 153, 0.6);
+      }
+
+      button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 30px rgba(255, 0, 153, 0.8);
+      }
+
+      /* ====== BACKGROUND FLOATING BALLS ====== */
+      .circle {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.2;
+        background: radial-gradient(circle at 30% 30%, #00c6ff, transparent);
+        animation: move 20s linear infinite;
+      }
+
+      @keyframes move {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(-100vh);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Floating background bubbles -->
+    <div
+      class="circle"
+      style="
+        width: 150px;
+        height: 150px;
+        top: 80%;
+        left: 10%;
+        animation-delay: 0s;
+      "
+    ></div>
+    <div
+      class="circle"
+      style="
+        width: 200px;
+        height: 200px;
+        top: 90%;
+        left: 70%;
+        animation-delay: 2s;
+      "
+    ></div>
+    <div
+      class="circle"
+      style="
+        width: 120px;
+        height: 120px;
+        top: 75%;
+        left: 40%;
+        animation-delay: 4s;
+      "
+    ></div>
+
+    <!-- Main content -->
+    <div class="container">
+      <h1>Quote Generator</h1>
+      <p class="quote">Click below to get your daily wisdom 🌟</p>
+      <p class="author"></p>
+      <button onclick="generateQuote()">✨ Inspire Me ✨</button>
+    </div>
+
+    <script>
+      // ====== QUOTE DATA ======
+      const quotes = [
+        {
+          text: "The best way to get started is to quit talking and begin doing.",
+          author: "Walt Disney",
+        },
+        { text: "Dream big. Start small. Act now.", author: "Robin Sharma" },
+        {
+          text: "Push yourself, because no one else is going to do it for you.",
+          author: "Unknown",
+        },
+        {
+          text: "It always seems impossible until it’s done.",
+          author: "Nelson Mandela",
+        },
+        {
+          text: "Do what you can, with what you have, where you are.",
+          author: "Theodore Roosevelt",
+        },
+        {
+          text: "Don’t watch the clock; do what it does. Keep going.",
+          author: "Sam Levenson",
+        },
+        {
+          text: "Doubt kills more dreams than failure ever will.",
+          author: "Suzy Kassem",
+        },
+        {
+          text: "Believe you can and you’re halfway there.",
+          author: "Theodore Roosevelt",
+        },
+      ];
+
+      const quoteText = document.querySelector(".quote");
+      const authorText = document.querySelector(".author");
+
+      // ====== GENERATE RANDOM QUOTE ======
+      function generateQuote() {
+        // Fade out
+        quoteText.style.opacity = 0;
+        authorText.style.opacity = 0;
+
+        // Wait a bit, then change quote and fade back in
+        setTimeout(() => {
+          const random = Math.floor(Math.random() * quotes.length);
+          const quote = quotes[random];
+          quoteText.textContent = `"${quote.text}"`;
+          authorText.textContent = `— ${quote.author}`;
+          quoteText.style.opacity = 1;
+          authorText.style.opacity = 1;
+
+          // Add a little shake animation
+          quoteText.animate(
+            [
+              { transform: "scale(1)" },
+              { transform: "scale(1.05)" },
+              { transform: "scale(1)" },
+            ],
+            { duration: 500, easing: "ease-in-out" }
+          );
+        }, 400);
+      }
+    </script>
+  </body>
+</html>
